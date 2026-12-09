@@ -18,7 +18,7 @@ from pathlib import Path
 DRY = 2.70                  # probe in air   -> 0 %
 WET = 1.00                  # probe in water -> 100 %
 FULL_SCALE = 4.096          # voltage range used to fake the raw value
-INTERVAL = 30 * 60          # seconds between samples
+INTERVAL = 5          # seconds between samples
 CSV_PATH = Path(__file__).resolve().parent / "data" / "raw" / "mock_log.csv"
 FIELDS = ["timestamp", "moisture_raw", "moisture_voltage", "moisture_pct",
           "temperature", "humidity"]
