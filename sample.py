@@ -1,4 +1,12 @@
+#!/usr/bin/env python3
+"""Simulated soil-moisture logger for the Raspberry Pi.
 
+    python3 main.py
+
+Every 30 minutes it prints one reading and appends it to
+data/raw/mock_log.csv. No hardware and no third-party packages: only the
+Python standard library, so it runs on a fresh Raspberry Pi OS.
+"""
 import csv
 import math
 import os
@@ -73,15 +81,20 @@ def check_schema():
 
 def main():
     check_schema()
+    print("Plant monitor", flush=True)
     try:
         while True:
             row = sample()
             append(row)
-            print(row["timestamp"], "%.1f%%" % row["moisture_pct"], flush=True)
-            now = time.time()
-            time.sleep((math.floor(now / INTERVAL) + 1) * INTERVAL - now)
+            print("[%s] Recorded successfully-Moisture Value: %.1f  "
+                  "Temp: %.1fC  Humidity: %.1f%%" % (
+                      row["timestamp"][11:19], row["moisture_pct"],
+                      row["temperature"], row["humidity"]), flush=True)
+            print("Waiting %d minutes for next reading...\n"
+                  % (INTERVAL // 60), flush=True)
+            time.sleep(INTERVAL)
     except KeyboardInterrupt:
-        print("\nstopped")
+        print("\nProgram stopped manually. Data has been safely saved.")
 
 
 if __name__ == "__main__":
