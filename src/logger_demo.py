@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Simulated soil-moisture logger for the Raspberry Pi.
+"""Simulated soil-moisture logger demo for the Raspberry Pi.
 
-    python3 main.py
+    python3 src/logger_demo.py
 
 Every 30 minutes it prints one reading and appends it to
 data/raw/mock_log.csv. No hardware and no third-party packages: only the
@@ -19,7 +19,9 @@ DRY = 2.70                  # probe in air   -> 0 %
 WET = 1.00                  # probe in water -> 100 %
 FULL_SCALE = 4.096          # voltage range used to fake the raw value
 INTERVAL = 30 * 60          # seconds between samples
-CSV_PATH = Path(__file__).resolve().parent / "data" / "raw" / "mock_log.csv"
+CSV_PATH = (
+    Path(__file__).resolve().parent.parent / "data" / "raw" / "mock_log.csv"
+)
 FIELDS = ["timestamp", "moisture_raw", "moisture_voltage", "moisture_pct",
           "temperature", "humidity"]
 
