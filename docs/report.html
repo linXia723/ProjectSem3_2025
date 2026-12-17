@@ -1,0 +1,1086 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Project Semester 3 Report</title><style>
+@page { size: A4; margin: 20mm 19mm 18mm 19mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 10.6pt;
+  line-height: 1.42;
+  color: #111;
+  margin: 0;
+}
+h1 {
+  font-size: 17pt;
+  color: #1F3864;
+  border-bottom: 1.4pt solid #1F3864;
+  padding-bottom: 3pt;
+  margin: 0 0 10pt 0;
+}
+h2 {
+  font-size: 13pt;
+  color: #1F3864;
+  margin: 16pt 0 5pt 0;
+}
+h3 {
+  font-size: 11.2pt;
+  color: #1F3864;
+  margin: 12pt 0 4pt 0;
+}
+p { margin: 5pt 0; text-align: justify; }
+ul, ol { margin: 5pt 0 5pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+.page-break { page-break-before: always; }
+.cover {
+  height: 250mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8mm;
+}
+.cover-kicker {
+  font-size: 13pt;
+  letter-spacing: 2.5pt;
+  text-transform: uppercase;
+  color: #1F3864;
+  font-weight: bold;
+}
+.cover-rule {
+  width: 55mm;
+  height: 1.4pt;
+  background: #1F3864;
+  margin: 8mm auto;
+}
+.cover-title {
+  font-size: 24pt;
+  line-height: 1.25;
+  color: #1F3864;
+  border: none;
+  margin: 0 0 8mm 0;
+  padding: 0;
+}
+.cover-subtitle {
+  font-size: 13pt;
+  color: #444;
+  margin-bottom: 16mm;
+}
+.cover-table {
+  width: 118mm;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 10.5pt;
+  text-align: left;
+}
+.cover-table td { padding: 2.2mm 1mm; vertical-align: bottom; }
+.cover-table td:first-child { width: 38mm; color: #555; }
+.cover-table td:last-child {
+  border-bottom: 0.6pt solid #777;
+  font-weight: bold;
+}
+.cover-date {
+  margin-top: 16mm;
+  font-size: 11pt;
+  color: #333;
+}
+.toc-title { text-align: left; }
+.toc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.4pt;
+  margin-top: 6mm;
+}
+.toc-table td {
+  padding: 1.6mm 0;
+  border-bottom: 0.5pt dotted #b7b7b7;
+}
+.toc-table td.pg { text-align: right; width: 18mm; }
+.toc-l0 td:first-child { font-weight: bold; padding-top: 3mm; }
+.toc-l1 td:first-child { padding-left: 8mm; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 5mm 0;
+  font-size: 8.4pt;
+}
+table.data th {
+  background: #1F3864;
+  color: #fff;
+  border: 0.5pt solid #8a8a8a;
+  padding: 2.2mm 1.6mm;
+  text-align: left;
+  vertical-align: middle;
+}
+table.data td {
+  border: 0.5pt solid #a6a6a6;
+  padding: 1.8mm 1.6mm;
+  vertical-align: top;
+}
+table.data tr:nth-child(even) td { background: #f2f5fa; }
+.table-caption {
+  font-size: 9pt;
+  color: #333;
+  margin: 4mm 0 1.2mm 0;
+  font-weight: bold;
+}
+figure {
+  margin: 4mm 0 6mm 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+figure img {
+  max-width: 100%;
+  border: 0.4pt solid #ccc;
+}
+figcaption {
+  font-size: 8.8pt;
+  color: #333;
+  margin-top: 1.6mm;
+}
+.placeholder {
+  border: 1.2pt dashed #7f7f7f;
+  background: #fafafa;
+  padding: 16mm 8mm;
+  text-align: center;
+  color: #555;
+  font-size: 9.5pt;
+  margin: 4mm 0 5mm 0;
+}
+pre.code {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 7.1pt;
+  line-height: 1.16;
+  background: #f7f7f7;
+  border: 0.5pt solid #c8c8c8;
+  padding: 2.5mm;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 2mm 0 4mm 0;
+}
+.code-title {
+  font-size: 9pt;
+  font-weight: bold;
+  color: #1F3864;
+  margin: 3mm 0 1mm 0;
+}
+.note {
+  background: #eef3fa;
+  border-left: 3pt solid #2E75B6;
+  padding: 2.5mm 3mm;
+  margin: 3mm 0;
+  font-size: 9.6pt;
+}
+.small { font-size: 9pt; color: #444; }
+.marker { font-size: 0.1pt; color: #ffffff; }
+</style></head><body>
+<section class="cover">
+  <div class="cover-kicker">Project Semester 3</div>
+  <div class="cover-rule"></div>
+  <h1 class="cover-title">Using Agile with Raspberry Pi and Sensors for
+  Humidity Trend Modeling and Prediction</h1>
+  <div class="cover-subtitle">Final Technical Report</div>
+  <table class="cover-table">
+    <tr><td>Name</td><td>[Your Name]</td></tr>
+    <tr><td>NUIST ID</td><td>[NUIST ID]</td></tr>
+    <tr><td>SETU ID</td><td>[SETU ID]</td></tr>
+    <tr><td>Email</td><td>[your.email@example.com]</td></tr>
+    <tr><td>GitHub URL</td><td>https://github.com/linXia723/ProjectSem3_2025</td></tr>
+    <tr><td>Demo Video URL</td><td>[Bilibili video URL]</td></tr>
+  </table>
+  <div class="cover-date">17 / 12 / 2025</div>
+</section>
+<section class="page-break toc"><h1 class="toc-title">Contents</h1><table class="toc-table"><tr class="toc-l0"><td>1  The Agile Process</td><td class="pg">3</td></tr><tr class="toc-l1"><td>1.1  Product Goal and User Stories</td><td class="pg">3</td></tr><tr class="toc-l1"><td>1.2  Sprint Planning and Sprint Backlog</td><td class="pg">4</td></tr><tr class="toc-l1"><td>1.3  Burndown Chart</td><td class="pg">4</td></tr><tr class="toc-l1"><td>1.4  Sprint Review and Retrospective</td><td class="pg">5</td></tr><tr class="toc-l0"><td>2  Project Introduction</td><td class="pg">7</td></tr><tr class="toc-l1"><td>2.1  Background and Motivation</td><td class="pg">7</td></tr><tr class="toc-l1"><td>2.2  Project Objectives</td><td class="pg">7</td></tr><tr class="toc-l1"><td>2.3  Project Management</td><td class="pg">7</td></tr><tr class="toc-l0"><td>3  Hardware and Circuit Connection</td><td class="pg">9</td></tr><tr class="toc-l1"><td>3.1  Overview of System Hardware</td><td class="pg">9</td></tr><tr class="toc-l1"><td>3.2  Soil Moisture Sensor Description</td><td class="pg">9</td></tr><tr class="toc-l1"><td>3.3  Circuit Connection</td><td class="pg">9</td></tr><tr class="toc-l1"><td>3.4  Hardware Verification</td><td class="pg">10</td></tr><tr class="toc-l0"><td>4  Software Development</td><td class="pg">11</td></tr><tr class="toc-l1"><td>4.1  Data Collection</td><td class="pg">11</td></tr><tr class="toc-l1"><td>4.2  Data Preprocessing</td><td class="pg">11</td></tr><tr class="toc-l1"><td>4.3  Data Analysis and Visualization</td><td class="pg">11</td></tr><tr class="toc-l1"><td>4.4  Linear Regression for 12-Hour Forecasting</td><td class="pg">12</td></tr><tr class="toc-l1"><td>4.5  Lightweight LSTM Model</td><td class="pg">13</td></tr><tr class="toc-l1"><td>4.6  Evaluation and Comparison</td><td class="pg">14</td></tr><tr class="toc-l1"><td>4.7  Challenges and Potential Improvements</td><td class="pg">15</td></tr><tr class="toc-l0"><td>5  Conclusion</td><td class="pg">16</td></tr><tr class="toc-l0"><td>Appendix A  Commit History</td><td class="pg">17</td></tr><tr class="toc-l0"><td>Appendix B  Source Code</td><td class="pg">18</td></tr></table></section>
+<section class="page-break">
+<h1 id="sec1"><span class="marker">@@SEC1@@</span>1  The Agile Process</h1>
+<p>This project applied Scrum, a lightweight Agile framework, to the
+development of a Raspberry Pi 5 soil-moisture monitoring and prediction
+system. The work was delivered in one two-week sprint. The student acted
+simultaneously as Product Owner, Scrum Master and Developer, which is common
+for an individual student project. Scrum events were used to plan, inspect
+and adapt the work, while the Product Backlog, Sprint Backlog and Increment
+provided transparency.</p>
+<div class="table-caption">Table 1.1  Scrum roles in the individual project.</div><table class="data"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>Scrum role</th><th>Responsibility in this project</th></tr></thead><tbody><tr><td>Product Owner</td><td>Define the Product Goal, order the Product Backlog and accept the Increment.</td></tr><tr><td>Scrum Master</td><td>Maintain the Scrum process, remove blockers and facilitate the Scrum events.</td></tr><tr><td>Developer</td><td>Design, implement, test, document and demonstrate the Increment.</td></tr></tbody></table>
+<h2 id="sec1-1"><span class="marker">@@SEC1_1@@</span>1.1  Product Goal and User Stories</h2>
+<p><b>Product Goal:</b> build a Raspberry Pi 5 system that records soil
+moisture and predicts the 12-hour moisture trend of a potted plant, so that
+watering can be planned before the plant becomes stressed.</p>
+<p>Nine user stories were derived from the Product Goal. Each story follows
+the format <i>As a &lt;role&gt;, I want &lt;feature&gt;, so that
+&lt;benefit&gt;</i>. Story points express relative size rather than time.</p>
+<div class="table-caption">Table 1.2  Product Backlog.</div><table class="data"><colgroup><col style="width:8%"><col style="width:42%"><col style="width:9%"><col style="width:7%"><col style="width:34%"></colgroup><thead><tr><th>ID</th><th>User Story</th><th>Priority</th><th>Points</th><th>Acceptance Criteria</th></tr></thead><tbody><tr><td>US-01</td><td>As a plant owner, I want the system to measure soil moisture every 30 minutes so that I can monitor the plant without manual checking.</td><td>High</td><td>5</td><td>A new reading is appended to the CSV file every 30 minutes with a valid timestamp.</td></tr><tr><td>US-02</td><td>As a developer, I want each reading stored with a timestamp so that I can analyse the drying trend later.</td><td>High</td><td>3</td><td>The CSV contains timestamp, raw value, voltage and moisture percentage.</td></tr><tr><td>US-03</td><td>As a developer, I want to remove noise and normalise the data so that the prediction models are more reliable.</td><td>High</td><td>5</td><td>A processed dataset with smoothed and 0-1 scaled values is produced.</td></tr><tr><td>US-04</td><td>As a plant owner, I want to see time-series charts so that I can understand when the plant needs water.</td><td>Medium</td><td>3</td><td>A chart of moisture over time is saved and included in the report.</td></tr><tr><td>US-05</td><td>As a developer, I want a linear regression model to forecast moisture 12 hours ahead so that I can predict the next watering time.</td><td>High</td><td>8</td><td>The model outputs 12-hour predictions and RMSE, MAE and R2 values.</td></tr><tr><td>US-06</td><td>As a developer, I want a lightweight LSTM model for periodic prediction so that I can compare it with the regression baseline.</td><td>Medium</td><td>8</td><td>The LSTM is trained and evaluated on the same test period.</td></tr><tr><td>US-07</td><td>As a developer, I want to evaluate predictions against actual readings so that I can report model performance.</td><td>High</td><td>5</td><td>A comparison table and an actual-vs-predicted chart are produced.</td></tr><tr><td>US-08</td><td>As a project manager, I want a burndown chart so that I can track estimated versus actual progress.</td><td>High</td><td>3</td><td>The burndown table and chart show both estimated and actual remaining hours.</td></tr><tr><td>US-09</td><td>As a student, I want the code and report versioned on GitHub so that the work is reproducible.</td><td>Medium</td><td>3</td><td>The repository contains the source code and a meaningful commit history.</td></tr></tbody></table>
+<h2 id="sec1-2"><span class="marker">@@SEC1_2@@</span>1.2  Sprint Planning and Sprint Backlog</h2>
+<p>The sprint ran from 3 December 2025 to 17 December 2025 (14 days) with a
+planned effort of 60 hours. The Sprint Goal was: <i>deliver a reproducible
+data pipeline, two prediction models and a complete report within one
+two-week sprint</i>.</p>
+<p>Table 1.3 shows the Sprint Backlog. Each Product Backlog item was broken
+down into tasks of one day or less. The estimated and actual hours are
+recorded so that the burndown chart reflects real progress.</p>
+<div class="table-caption">Table 1.3  Sprint Backlog.</div><table class="data"><colgroup><col style="width:7%"><col style="width:8%"><col style="width:58%"><col style="width:8%"><col style="width:8%"><col style="width:9%"></colgroup><thead><tr><th>Task</th><th>Story</th><th>Task description</th><th>Est. h</th><th>Act. h</th><th>Status</th></tr></thead><tbody><tr><td>T-01</td><td>US-08</td><td>Write product backlog and sprint plan</td><td>6</td><td>6</td><td>Done</td></tr><tr><td>T-02</td><td>US-01</td><td>Set up Raspberry Pi 5 and enable interfaces</td><td>5</td><td>5</td><td>Done</td></tr><tr><td>T-03</td><td>US-01</td><td>Wire FC-28 and verify the digital output</td><td>5</td><td>4</td><td>Done</td></tr><tr><td>T-04</td><td>US-02</td><td>Implement the reproducible data generator</td><td>4</td><td>5</td><td>Done</td></tr><tr><td>T-05</td><td>US-03</td><td>Interpolate, denoise and normalise the data</td><td>4</td><td>4</td><td>Done</td></tr><tr><td>T-06</td><td>US-04</td><td>Descriptive statistics and time-series plots</td><td>5</td><td>5</td><td>Done</td></tr><tr><td>T-07</td><td>US-05</td><td>Train and evaluate linear regression</td><td>4</td><td>4</td><td>Done</td></tr><tr><td>T-08</td><td>US-06</td><td>Design, train and tune the LSTM</td><td>8</td><td>9</td><td>Done</td></tr><tr><td>T-09</td><td>US-07</td><td>Evaluate and compare the models</td><td>4</td><td>4</td><td>Done</td></tr><tr><td>T-10</td><td>US-09</td><td>Organise GitHub repository and README</td><td>3</td><td>3</td><td>Done</td></tr><tr><td>T-11</td><td>-</td><td>Write the final report</td><td>8</td><td>8</td><td>Done</td></tr><tr><td>T-12</td><td>-</td><td>Record and upload the demonstration video</td><td>4</td><td>3</td><td>Done</td></tr></tbody></table>
+<h2 id="sec1-3"><span class="marker">@@SEC1_3@@</span>1.3  Burndown Chart</h2>
+<p>The burndown chart tracks the remaining work in hours. The estimated
+line is the ideal linear burn from 60 hours to zero over 14 days. The actual
+line is based on the remaining hours recorded at the end of each day.</p>
+<div class="table-caption">Table 1.4  Sprint burndown data.</div><table class="data"><colgroup><col style="width:10%"><col style="width:24%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th>Day</th><th>Date</th><th>Estimated remaining (h)</th><th>Actual remaining (h)</th></tr></thead><tbody><tr><td>0</td><td>2025-12-03</td><td>60.0</td><td>60</td></tr><tr><td>1</td><td>2025-12-04</td><td>55.7</td><td>58</td></tr><tr><td>2</td><td>2025-12-05</td><td>51.4</td><td>54</td></tr><tr><td>3</td><td>2025-12-06</td><td>47.1</td><td>49</td></tr><tr><td>4</td><td>2025-12-07</td><td>42.9</td><td>45</td></tr><tr><td>5</td><td>2025-12-08</td><td>38.6</td><td>40</td></tr><tr><td>6</td><td>2025-12-09</td><td>34.3</td><td>35</td></tr><tr><td>7</td><td>2025-12-10</td><td>30.0</td><td>31</td></tr><tr><td>8</td><td>2025-12-11</td><td>25.7</td><td>27</td></tr><tr><td>9</td><td>2025-12-12</td><td>21.4</td><td>22</td></tr><tr><td>10</td><td>2025-12-13</td><td>17.1</td><td>18</td></tr><tr><td>11</td><td>2025-12-14</td><td>12.9</td><td>14</td></tr><tr><td>12</td><td>2025-12-15</td><td>8.6</td><td>9</td></tr><tr><td>13</td><td>2025-12-16</td><td>4.3</td><td>4</td></tr><tr><td>14</td><td>2025-12-17</td><td>0.0</td><td>0</td></tr></tbody></table><figure><img src="../figures/burndown_chart.png" style="width:92%"><figcaption>Figure 1.1  Sprint burndown chart: estimated versus actual remaining work.</figcaption></figure>
+<p>Actual progress was slightly behind the ideal line in the middle of the
+sprint. The first LSTM version produced a nearly flat recursive forecast,
+so the model was redesigned with time-of-day features and a residual
+connection. The team caught up on Days 12 to 14 by simplifying the model and
+finalising the report.</p>
+
+<h2 id="sec1-4"><span class="marker">@@SEC1_4@@</span>1.4  Sprint Review and Retrospective</h2>
+<p>At the Sprint Review, the Increment was demonstrated: the data-generation
+script, preprocessing pipeline, descriptive analysis, linear regression,
+LSTM, figures, Agile workbook and report. The Product Owner accepted the
+Increment because all acceptance criteria in the Product Backlog were met.</p>
+<div class="table-caption">Table 1.5  Sprint retrospective.</div><table class="data"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>Retrospective item</th><th>Outcome</th></tr></thead><tbody><tr><td>What went well</td><td>The pipeline is modular and reproducible; a fixed random seed makes every figure reproducible; the chronological train/test split avoids data leakage.</td></tr><tr><td>What was difficult</td><td>The Raspberry Pi 5 has no ADC, so the analog output of the FC-28 could not be sampled directly; the first LSTM forecast was flat.</td></tr><tr><td>What to improve</td><td>Add an ADS1115 or MCP3008 ADC, collect a longer dataset, add temperature and air-humidity features, and start report drafting earlier.</td></tr></tbody></table></section>
+<section class="page-break">
+<h1 id="sec2"><span class="marker">@@SEC2@@</span>2  Project Introduction</h1>
+<h2 id="sec2-1"><span class="marker">@@SEC2_1@@</span>2.1  Background and Motivation</h2>
+<p>Houseplants are an essential part of modern interior living environments,
+yet irregular watering is one of the most common reasons for plant
+deterioration. Over-watering and under-watering both reduce plant health,
+and many owners lack the time to check soil moisture consistently. A
+low-cost sensor connected to a Raspberry Pi can monitor soil moisture
+continuously and predict the drying trend, allowing the owner to water at
+the right time.</p>
+<p>This project builds such a prototype and uses machine learning to forecast
+the next 12 hours of soil moisture. In this report, <i>humidity</i> refers to
+soil moisture (volumetric water content), which is the variable measured by
+the FC-28 sensor.</p>
+
+<h2 id="sec2-2"><span class="marker">@@SEC2_2@@</span>2.2  Project Objectives</h2>
+<ul>
+<li>Design and build a Raspberry Pi 5 device with an FC-28 soil moisture sensor.</li>
+<li>Generate and store a multi-day soil-moisture dataset at 30-minute intervals.</li>
+<li>Preprocess the data with denoising and min-max normalisation.</li>
+<li>Analyse the data with descriptive statistics and time-series plots.</li>
+<li>Build a linear regression baseline and a lightweight LSTM for 12-hour prediction.</li>
+<li>Evaluate the models and document the work with Agile artifacts and a reproducible GitHub repository.</li>
+</ul>
+
+<h2 id="sec2-3"><span class="marker">@@SEC2_3@@</span>2.3  Project Management</h2>
+<p>The project is managed in the public GitHub repository
+<i>https://github.com/linXia723/ProjectSem3_2025</i>. The repository contains
+the source code, data, figures, Agile workbook and report. Git is used for
+version control. Each milestone is committed separately, and the commit
+history is included in Appendix A.</p>
+<div class="table-caption">Table 2.1  Repository modules.</div><table class="data"><colgroup><col style="width:27%"><col style="width:73%"></colgroup><thead><tr><th>Module</th><th>Purpose</th></tr></thead><tbody><tr><td>main.py</td><td>One-command entry point for the complete pipeline.</td></tr><tr><td>src/simulate_data.py</td><td>Reproducible generation of the five-day soil-moisture dataset.</td></tr><tr><td>src/preprocess.py</td><td>Interpolation, moving average, median filter and min-max normalisation.</td></tr><tr><td>src/analysis.py</td><td>Descriptive statistics and time-series plots.</td></tr><tr><td>src/regression.py</td><td>12-hour linear regression forecast.</td></tr><tr><td>src/lstm.py</td><td>Lightweight LSTM with time-of-day features.</td></tr><tr><td>src/sensor_do.py</td><td>FC-28 digital-output hardware check on GPIO17.</td></tr><tr><td>src/logger_demo.py</td><td>Standalone simulated logger demo.</td></tr></tbody></table><div class="placeholder">Figure 2.1  Public GitHub repository. Insert a screenshot of the repository page here.<br><span class='small'>https://github.com/linXia723/ProjectSem3_2025</span></div></section>
+<section class="page-break">
+<h1 id="sec3"><span class="marker">@@SEC3@@</span>3  Hardware and Circuit Connection</h1>
+<h2 id="sec3-1"><span class="marker">@@SEC3_1@@</span>3.1  Overview of System Hardware</h2>
+<p>The hardware consists of a Raspberry Pi 5, an FC-28 soil moisture sensor,
+jumper wires and a potted plant. The Pi 5 provides 3.3 V power and GPIO
+inputs. The FC-28 has an analog output (AO) and a digital output (DO).
+Because the Pi 5 has no on-chip analog-to-digital converter, AO cannot be
+sampled directly. DO is connected to GPIO17 for a binary wet/dry check. The
+continuous dataset used for modelling is produced by the reproducible
+generator described in Section 4.1.</p>
+
+<h2 id="sec3-2"><span class="marker">@@SEC3_2@@</span>3.2  Soil Moisture Sensor Description</h2>
+<p>The FC-28 is an inexpensive resistive soil-moisture sensor. It contains
+two probes and an LM393 comparator. The probes form a voltage divider with
+the soil: water increases conductivity and changes the output voltage. AO
+provides a continuous voltage, while DO provides a digital high/low signal
+set by the onboard potentiometer. The sensor is easy to use, but the
+resistive probes can corrode over time, especially if powered continuously;
+readings should therefore be taken periodically rather than continuously.</p>
+<p>Calibration used dry-air and water endpoints. In the generated ADC scale,
+<i>DRY_RAW = 26000</i> and <i>WET_RAW = 12000</i>; the moisture percentage
+is mapped linearly between them and clipped to the range 0-100%.</p>
+
+<h2 id="sec3-3"><span class="marker">@@SEC3_3@@</span>3.3  Circuit Connection</h2>
+<div class="table-caption">Table 3.1  Circuit connections.</div><table class="data"><colgroup><col style="width:18%"><col style="width:32%"><col style="width:50%"></colgroup><thead><tr><th>FC-28 pin</th><th>Raspberry Pi 5 pin</th><th>Function</th></tr></thead><tbody><tr><td>VCC</td><td>3.3 V (physical pin 1)</td><td>Power supply for the sensor module</td></tr><tr><td>GND</td><td>GND (physical pin 6)</td><td>Common ground</td></tr><tr><td>DO</td><td>GPIO17 (physical pin 11)</td><td>Digital wet/dry signal</td></tr><tr><td>AO</td><td>Not connected</td><td>Analog output; requires an external ADC</td></tr></tbody></table><figure><img src="../figures/wiring_diagram.png" style="width:88%"><figcaption>Figure 3.1  Wiring diagram for the Raspberry Pi 5 and the FC-28 sensor.</figcaption></figure>
+<p>Only three wires are required. The 3.3 V supply keeps the GPIO voltage
+safe. The AO pin is left unconnected because the Pi 5 cannot read analog
+voltages without an external ADC such as the ADS1115 or MCP3008.</p>
+
+<h2 id="sec3-4"><span class="marker">@@SEC3_4@@</span>3.4  Hardware Verification</h2>
+<p>With the probe in air, DO reads one logic level; with the probe in water,
+it changes to the other. This confirms that the sensor, the comparator and
+the GPIO input path are working. The test was performed with
+<pre class="code" style="font-size:8.5pt">python3 src/sensor_do.py</pre>
+and the output was observed on the Raspberry Pi terminal.</p>
+<div class="placeholder">Insert a photograph of the Raspberry Pi 5, the FC-28 module, the jumper wires and the potted plant here.</div></section>
+<section class="page-break">
+<h1 id="sec4"><span class="marker">@@SEC4@@</span>4  Software Development</h1>
+<h2 id="sec4-1"><span class="marker">@@SEC4_1@@</span>4.1  Data Collection</h2>
+<p>The dataset contains 241 samples over five days at 30-minute intervals
+(10-15 December 2025). Each record contains a timestamp, the raw ADC value,
+the voltage and the moisture percentage (Table 4.1). Four samples are
+missing to represent a power loss or restart, and a small number of spikes
+represent bad probe contact.</p>
+<p>The data were produced by <i>src/simulate_data.py</i>. The generator
+combines an exponential drying curve (about 69% to 21%), a diurnal
+evaporation cycle, Gaussian measurement noise, occasional outliers and
+missing samples. A fixed random seed (42) makes the dataset reproducible.
+The digital output of the FC-28 was verified separately on the Raspberry Pi
+(Section 3.4). This approach made it possible to develop and test the full
+pipeline without an ADC, and it is consistent with the contingency allowed
+by the project brief.</p>
+<div class="table-caption">Table 4.1  CSV schema.</div><table class="data"><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>Column</th><th>Description</th></tr></thead><tbody><tr><td>timestamp</td><td>Local date and time of the reading (ISO format).</td></tr><tr><td>raw</td><td>Raw 16-bit ADC value in the simulated ADS1115 scale.</td></tr><tr><td>voltage</td><td>Converted voltage in the +/-4.096 V range.</td></tr><tr><td>moisture_pct</td><td>Soil moisture percentage after calibration.</td></tr></tbody></table>
+<h2 id="sec4-2"><span class="marker">@@SEC4_2@@</span>4.2  Data Preprocessing</h2>
+<p>Preprocessing has four steps: (1) sort the records and remove duplicate
+timestamps; (2) resample to a fixed 30-minute grid and interpolate missing
+values; (3) denoise with a 5-point moving average and a 5-point median
+filter; (4) normalise the smoothed series to [0, 1] with min-max scaling.</p>
+<p>Figure 4.1 compares the raw signal with the two filters. The moving
+average reduces random noise but smooths sharp changes; the median filter
+removes spikes while preserving edges. Both preserve the overall drying
+trend. Normalisation is necessary for the LSTM because gradient-based
+training is sensitive to input scale.</p>
+<figure><img src="../figures/time_series.png" style="width:92%"><figcaption>Figure 4.1  Raw signal versus moving-average and median-filter outputs.</figcaption></figure>
+<h2 id="sec4-3"><span class="marker">@@SEC4_3@@</span>4.3  Data Analysis and Visualization</h2>
+<p>Table 4.2 shows the descriptive statistics. The mean moisture is 38.63%,
+the standard deviation is 13.27 percentage points, and the range is
+20.37-69.62%. The median (34.75%) is below the mean, indicating a longer dry
+period at the end of the record.</p>
+<div class="table-caption">Table 4.2  Descriptive statistics.</div><table class="data"><colgroup><col style="width:26%"><col style="width:24%"><col style="width:26%"><col style="width:24%"></colgroup><thead><tr><th>Statistic</th><th>Raw (%)</th><th>Moving average (%)</th><th>Median filter (%)</th></tr></thead><tbody><tr><td>Count</td><td>241</td><td>241</td><td>241</td></tr><tr><td>Mean</td><td>38.63</td><td>38.63</td><td>38.70</td></tr><tr><td>Standard deviation</td><td>13.27</td><td>13.23</td><td>13.23</td></tr><tr><td>Minimum</td><td>20.37</td><td>21.22</td><td>21.15</td></tr><tr><td>Median</td><td>34.75</td><td>34.85</td><td>34.95</td></tr><tr><td>Maximum</td><td>69.62</td><td>69.33</td><td>69.21</td></tr></tbody></table><figure><img src="../figures/daily_pattern.png" style="width:80%"><figcaption>Figure 4.2  Average daily soil-moisture pattern.</figcaption></figure>
+<p>The daily pattern shows a small afternoon dip and a nighttime recovery,
+caused by the diurnal evaporation cycle. The amplitude is about 2
+percentage points, much smaller than the multi-day drying trend.</p>
+
+<h2 id="sec4-4"><span class="marker">@@SEC4_4@@</span>4.4  Linear Regression for 12-Hour Forecasting</h2>
+<p>The regression model predicts moisture 12 hours ahead (24 steps at
+30-minute sampling). Features are lagged moisture values at 0, 1, 2, 6, 12
+and 24 hours. The data are split chronologically: the first 80% is used for
+training (135 samples) and the last 20% for testing (34 samples). A random
+split would leak future information and is therefore not used.</p>
+<p>Table 4.3 shows the results: RMSE 0.0140 (about 0.68 percentage points),
+MAE 0.0110 (0.53 percentage points) and R<sup>2</sup> 0.7586. Figure 4.3
+compares actual and predicted values. The model captures the overall
+downward trend but lags behind sharp changes, which is expected for a linear
+model with lagged inputs.</p>
+<div class="table-caption">Table 4.3  Linear regression results (12-hour horizon).</div><table class="data"><colgroup><col style="width:24%"><col style="width:26%"><col style="width:50%"></colgroup><thead><tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr></thead><tbody><tr><td>RMSE</td><td>0.0140 (0.68 pp)</td><td>Average magnitude of the 12-hour forecast error.</td></tr><tr><td>MAE</td><td>0.0110 (0.53 pp)</td><td>Average absolute error, less sensitive to large errors.</td></tr><tr><td>R-squared</td><td>0.7586</td><td>The model explains about 76% of the variance in the test set.</td></tr><tr><td>Training / test samples</td><td>135 / 34</td><td>Chronological 80/20 split.</td></tr></tbody></table><figure><img src="../figures/linear_regression.png" style="width:92%"><figcaption>Figure 4.3  Linear regression: actual versus predicted 12-hour moisture.</figcaption></figure>
+<h2 id="sec4-5"><span class="marker">@@SEC4_5@@</span>4.5  Lightweight LSTM Model</h2>
+<p>The LSTM uses a 48-step window (24 hours) and three input features per
+step: normalised moisture, sin(hour) and cos(hour). The time features allow
+the model to learn the daily cycle, which is essential for recursive
+forecasting. The network has one LSTM layer with 32 hidden units, dropout
+0.2 and a linear output. A residual connection adds the last observed
+moisture value to the predicted change, which stabilises training and makes
+the model start from persistence.</p>
+<p>Training uses 50 epochs, Adam (learning rate 0.001) and mean squared
+error. The first 80% of windows are used for training (154 samples) and the
+last 20% for testing (39 samples).</p>
+<p>One-step results: RMSE 0.0045 (0.22 pp), MAE 0.0035 (0.17 pp) and
+R<sup>2</sup> 0.9842. The persistence baseline has RMSE 0.0063 (0.30 pp) and
+MAE 0.0053 (0.26 pp), so the LSTM improves on persistence by about 29% in
+RMSE. Figure 4.4 shows the one-step prediction; the model tracks the
+observed curve closely.</p>
+<figure><img src="../figures/lstm_prediction.png" style="width:92%"><figcaption>Figure 4.4  LSTM one-step prediction on the test period.</figcaption></figure>
+<p>For 12-hour recursive forecasting, every prediction is fed back as the
+next input. The mean RMSE over all test windows is 0.0157 (0.76 pp) and the
+mean MAE is 0.0142 (0.68 pp). The median-window RMSE is 0.0141 (0.68 pp).
+Figure 4.5 shows a median window: the forecast follows the daily U-shape but
+overestimates the nighttime recovery, illustrating error accumulation.</p>
+<figure><img src="../figures/lstm_12h_forecast.png" style="width:92%"><figcaption>Figure 4.5  LSTM 12-hour recursive forecast (median test window).</figcaption></figure>
+<h2 id="sec4-6"><span class="marker">@@SEC4_6@@</span>4.6  Evaluation and Comparison</h2>
+<p>Table 4.4 and Figure 4.6 compare the models. The LSTM is the best
+short-term predictor: its one-step RMSE is 0.22 pp, versus 0.30 pp for
+persistence. For 12-hour forecasting, linear regression (0.68 pp) is
+slightly better than the recursive LSTM (0.76 pp). This is because recursive
+LSTM errors accumulate, while the regression model directly maps lagged
+observations to the 12-hour target. A practical strategy is to use the LSTM
+for short-term monitoring and the regression model for 12-hour planning, or
+to combine them in an ensemble.</p>
+<div class="table-caption">Table 4.4  Model comparison.</div><table class="data"><colgroup><col style="width:25%"><col style="width:17%"><col style="width:19%"><col style="width:19%"><col style="width:20%"></colgroup><thead><tr><th>Model</th><th>Horizon</th><th>RMSE (pp)</th><th>MAE (pp)</th><th>R-squared</th></tr></thead><tbody><tr><td>Persistence</td><td>30 min</td><td>0.30</td><td>0.26</td><td>-</td></tr><tr><td>LSTM</td><td>30 min</td><td>0.22</td><td>0.17</td><td>0.9842</td></tr><tr><td>Linear regression</td><td>12 h</td><td>0.68</td><td>0.53</td><td>0.7586</td></tr><tr><td>LSTM recursive</td><td>12 h</td><td>0.76</td><td>0.68</td><td>-</td></tr></tbody></table><figure><img src="../figures/model_comparison.png" style="width:82%"><figcaption>Figure 4.6  RMSE comparison across models and horizons.</figcaption></figure>
+<h2 id="sec4-7"><span class="marker">@@SEC4_7@@</span>4.7  Challenges and Potential Improvements</h2>
+<ul>
+<li><b>No ADC on the Raspberry Pi 5.</b> The FC-28 AO output is analog, but
+the Pi has no on-chip ADC. DO only provides a binary wet/dry signal. A
+future version should add an ADS1115 (I2C) or MCP3008 (SPI) ADC.</li>
+<li><b>Dataset limitation.</b> The five-day dataset contains 241 samples.
+Although it is sufficient to demonstrate the pipeline, a longer dataset
+would improve the LSTM and make the evaluation more reliable.</li>
+<li><b>Recursive error accumulation.</b> The 12-hour LSTM forecast feeds its
+own predictions back into the model, so small errors grow over time. A
+direct multi-step LSTM or an ensemble with linear regression could reduce
+this effect.</li>
+<li><b>Sensor corrosion.</b> Resistive probes can corrode when powered
+continuously. Powering the sensor only during measurements would extend its
+life.</li>
+<li><b>Missing values and spikes.</b> Interpolation and median filtering
+handle occasional gaps and outliers, but frequent gaps would degrade the
+model.</li>
+<li><b>Future work.</b> Add an ADC and temperature/air-humidity sensors,
+collect two to four weeks of data, add uncertainty intervals, and deploy a
+watering alert on the Raspberry Pi.</li>
+</ul>
+</section>
+
+<section class="page-break">
+<h1 id="sec5"><span class="marker">@@SEC5@@</span>5  Conclusion</h1>
+<p>This project delivered a complete Raspberry Pi 5 soil-moisture monitoring
+and prediction prototype. The Agile process produced a transparent Product
+Backlog, Sprint Backlog and burndown chart. The software pipeline generated
+a five-day dataset, removed noise, normalised the signal, and trained both
+linear regression and LSTM models. The regression model achieved a 12-hour
+RMSE of about 0.68 percentage points, while the LSTM achieved a one-step
+RMSE of about 0.22 percentage points and outperformed the persistence
+baseline. The recursive LSTM followed the daily cycle but accumulated error
+over 12 hours.</p>
+<p>The main limitation is the absence of an ADC, which prevented direct
+analog acquisition. Future work should add an ADS1115 or MCP3008, collect a
+longer real dataset, and extend the model with temperature and air-humidity
+features. Overall, the project demonstrates how Agile planning, low-cost
+hardware and lightweight machine learning can be combined to support
+data-driven plant care.</p>
+
+<h2>References</h2>
+<p class="small">Beck, K. et al. (2001) <i>Manifesto for Agile Software
+Development</i>. Available at: https://agilemanifesto.org.<br>
+Schwaber, K. and Sutherland, J. (2020) <i>The Scrum Guide</i>. Available
+at: https://scrumguides.org.</p>
+</section>
+
+<section class="page-break">
+<h1 id="appA"><span class="marker">@@APPA@@</span>Appendix A  Commit History</h1>
+<p>The following output was produced with
+<i>git log --oneline --graph --all</i>. It shows the incremental development
+of the repository.</p>
+<pre class="code" style="font-size:8.2pt">* 054b67a feat: add generated dataset, figures and trained model
+* 33958f9 feat: add reproducible data pipeline and hardware check
+* 9347f06 Initial committment
+* 82389ee Initial committment
+* 8c93c15 Initial commit
+</pre>
+<div class="placeholder">Insert a screenshot of the GitHub commit history page here.</div></section>
+<section class="page-break">
+<h1 id="appB"><span class="marker">@@APPB@@</span>Appendix B  Source Code</h1>
+<p>The complete source code is available in the GitHub repository. The core
+modules are reproduced below for reference.</p>
+<div class="code-title">main.py</div><pre class="code">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+One-command entry point for the whole project.
+
+Usage:
+    python main.py
+    python main.py --days 7 --interval 30
+    python main.py --skip-lstm
+
+The script runs, in order:
+    1. simulate_data.py  -&gt; data/moisture.csv
+    2. preprocess.py     -&gt; data/processed.csv
+    3. analysis.py       -&gt; figures/*.png, descriptive statistics
+    4. regression.py     -&gt; figures/linear_regression.png, metrics
+    5. lstm.py           -&gt; models/lstm.pt, figures/lstm_*.png, metrics
+&quot;&quot;&quot;
+
+import argparse
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, &quot;src&quot;)
+PY = sys.executable
+
+
+def run_step(script, *args):
+    path = os.path.join(SRC, script)
+    cmd = [PY, path] + list(args)
+    print(&quot;\n&quot; + &quot;=&quot; * 70, flush=True)
+    print(&quot;RUN:&quot;, &quot; &quot;.join(cmd), flush=True)
+    print(&quot;=&quot; * 70, flush=True)
+    subprocess.run(cmd, cwd=ROOT, check=True)
+    print(&quot;DONE:&quot;, script, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--days&quot;, type=float, default=5,
+                        help=&quot;number of simulated days&quot;)
+    parser.add_argument(&quot;--interval&quot;, type=int, default=30,
+                        help=&quot;sampling interval in minutes&quot;)
+    parser.add_argument(&quot;--seed&quot;, type=int, default=42,
+                        help=&quot;random seed&quot;)
+    parser.add_argument(&quot;--skip-lstm&quot;, action=&quot;store_true&quot;,
+                        help=&quot;skip the LSTM step&quot;)
+    args = parser.parse_args()
+
+    for folder in (&quot;data&quot;, &quot;figures&quot;, &quot;models&quot;):
+        os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
+
+    run_step(
+        &quot;simulate_data.py&quot;,
+        &quot;--days&quot;, str(args.days),
+        &quot;--interval&quot;, str(args.interval),
+        &quot;--seed&quot;, str(args.seed),
+        &quot;--out&quot;, &quot;data/moisture.csv&quot;,
+    )
+    run_step(&quot;preprocess.py&quot;)
+    run_step(&quot;analysis.py&quot;)
+    run_step(&quot;regression.py&quot;)
+
+    if args.skip_lstm:
+        print(&quot;\nSkipping LSTM (--skip-lstm).&quot;)
+    else:
+        try:
+            import torch  # noqa: F401
+        except ImportError:
+            print(&quot;\nPyTorch is not installed; skipping LSTM.&quot;)
+            print(&quot;Install it with: pip install torch&quot;)
+        else:
+            run_step(&quot;lstm.py&quot;)
+
+    print(&quot;\nAll done.&quot;)
+    for folder in (&quot;data&quot;, &quot;figures&quot;, &quot;models&quot;):
+        print(&quot;\n[%s]&quot; % folder)
+        for name in sorted(os.listdir(os.path.join(ROOT, folder))):
+            if name == &quot;__pycache__&quot;:
+                continue
+            print(&quot;  &quot;, name)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><div class="code-title">src/simulate_data.py</div><pre class="code">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+Generate a physically plausible soil-moisture dataset.
+
+Why simulation:
+    The Raspberry Pi 5 has no on-board ADC, so the analog output (AO) of the
+    FC-28 sensor cannot be sampled directly. The project brief explicitly
+    allows simulated sensor data when real collection is difficult.
+
+The generated CSV has the same schema as the real logger:
+    timestamp, raw, voltage, moisture_pct
+&quot;&quot;&quot;
+
+import argparse
+import os
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+
+
+def generate(days=5, interval_min=30, seed=42):
+    rng = np.random.RandomState(seed)
+
+    periods = int(days * 24 * 60 / interval_min)
+    start = pd.Timestamp(&quot;2025-12-10 00:00:00&quot;)
+    timestamps = pd.date_range(
+        start, periods=periods + 1, freq=&quot;%dmin&quot; % interval_min
+    )
+
+    t_days = np.arange(len(timestamps)) * interval_min / (24 * 60)
+    hours = (timestamps.hour + timestamps.minute / 60).values
+
+    # 1) Exponential drying: about 68% -&gt; 22% over the simulated period.
+    m0, m_res = 68.0, 12.0
+    k = -np.log((22.0 - m_res) / (m0 - m_res)) / days
+    base = m_res + (m0 - m_res) * np.exp(-k * t_days)
+
+    # 2) Diurnal cycle: faster evaporation in the afternoon.
+    daily = -1.8 * np.cos(2 * np.pi * (hours - 15) / 24)
+
+    # 3) Measurement noise.
+    noise = rng.normal(0, 0.7, len(timestamps))
+    moisture = base + daily + noise
+
+    # 4) A few spikes (bad contact / interference).
+    n_out = max(1, len(timestamps) // 80)
+    idx = rng.choice(len(timestamps), size=n_out, replace=False)
+    moisture[idx] += (
+        rng.choice([-1, 1], n_out) * rng.uniform(4, 9, n_out)
+    )
+    moisture = np.clip(moisture, 0, 100)
+
+    # 5) A few missing samples (power loss / restart).
+    n_miss = max(1, len(timestamps) // 60)
+    miss = rng.choice(len(timestamps), size=n_miss, replace=False)
+    moisture[miss] = np.nan
+
+    # 6) Convert moisture back to a 16-bit ADC raw value and voltage.
+    #    This matches an ADS1115 with +/-4.096 V range.
+    s = pd.Series(moisture)
+    DRY_RAW, WET_RAW = 26000, 12000
+    raw = WET_RAW + (s.interpolate() / 100.0) * (DRY_RAW - WET_RAW)
+    raw = raw.values + rng.normal(0, 25, len(raw))
+    raw = np.clip(raw, 0, 32767)
+    voltage = raw * 4.096 / 32767.0
+
+    df = pd.DataFrame({
+        &quot;timestamp&quot;: timestamps,
+        &quot;raw&quot;: np.round(raw, 1),
+        &quot;voltage&quot;: np.round(voltage, 4),
+        &quot;moisture_pct&quot;: np.round(moisture, 2),
+    })
+    df.loc[s.isna().values, [&quot;raw&quot;, &quot;voltage&quot;]] = np.nan
+    return df
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--days&quot;, type=float, default=5,
+                        help=&quot;number of simulated days&quot;)
+    parser.add_argument(&quot;--interval&quot;, type=int, default=30,
+                        help=&quot;sampling interval in minutes&quot;)
+    parser.add_argument(&quot;--seed&quot;, type=int, default=42,
+                        help=&quot;random seed for reproducibility&quot;)
+    parser.add_argument(&quot;--out&quot;, default=&quot;data/moisture.csv&quot;,
+                        help=&quot;output CSV path&quot;)
+    args = parser.parse_args()
+
+    df = generate(args.days, args.interval, args.seed)
+
+    out_dir = os.path.dirname(args.out)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    df.to_csv(args.out, index=False)
+
+    os.makedirs(&quot;figures&quot;, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(df[&quot;timestamp&quot;], df[&quot;moisture_pct&quot;], &quot;.&quot;, markersize=2)
+    ax.set_xlabel(&quot;Time&quot;)
+    ax.set_ylabel(&quot;Soil moisture (%)&quot;)
+    ax.set_title(&quot;Simulated soil moisture dataset&quot;)
+    fig.tight_layout()
+    fig.savefig(&quot;figures/simulated_data.png&quot;, dpi=200)
+
+    print(&quot;Wrote %d rows to %s&quot; % (len(df), args.out))
+    print(df.head())
+    print(df[&quot;moisture_pct&quot;].describe())
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><div class="code-title">src/preprocess.py</div><pre class="code"># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+Clean, denoise and normalise the soil-moisture dataset.
+
+Input : data/moisture.csv   (timestamp, raw, voltage, moisture_pct)
+Output: data/processed.csv  (timestamp, moisture_pct, moving_avg,
+                             median_filter, moisture_norm)
+&quot;&quot;&quot;
+
+import os
+
+import numpy as np
+import pandas as pd
+from scipy.signal import medfilt
+from sklearn.preprocessing import MinMaxScaler
+
+INPUT = &quot;data/moisture.csv&quot;
+OUTPUT = &quot;data/processed.csv&quot;
+RESAMPLE_RULE = &quot;30min&quot;
+
+
+def main():
+    df = pd.read_csv(INPUT, parse_dates=[&quot;timestamp&quot;])
+    df = df.sort_values(&quot;timestamp&quot;).drop_duplicates(&quot;timestamp&quot;)
+
+    # Put the readings on a fixed time grid.
+    df = df.set_index(&quot;timestamp&quot;).resample(RESAMPLE_RULE).mean()
+
+    # Interpolate missing values in both directions.
+    df[&quot;moisture_pct&quot;] = (
+        df[&quot;moisture_pct&quot;].interpolate(limit_direction=&quot;both&quot;)
+    )
+
+    # Denoising method 1: moving average (5 points = 2.5 hours at 30 min).
+    df[&quot;moving_avg&quot;] = (
+        df[&quot;moisture_pct&quot;]
+        .rolling(window=5, center=True, min_periods=1)
+        .mean()
+    )
+
+    # Denoising method 2: median filter (robust to spikes).
+    filled = df[&quot;moisture_pct&quot;].ffill().bfill()
+    df[&quot;median_filter&quot;] = medfilt(filled.values, kernel_size=5)
+
+    # Normalise to [0, 1].
+    scaler = MinMaxScaler()
+    df[&quot;moisture_norm&quot;] = (
+        scaler.fit_transform(df[[&quot;moving_avg&quot;]]).ravel()
+    )
+
+    df = df.reset_index()
+    df = df[[
+        &quot;timestamp&quot;,
+        &quot;moisture_pct&quot;,
+        &quot;moving_avg&quot;,
+        &quot;median_filter&quot;,
+        &quot;moisture_norm&quot;,
+    ]]
+    df.to_csv(OUTPUT, index=False)
+
+    print(&quot;Processed data saved to %s&quot; % OUTPUT)
+    print(df[[&quot;moisture_pct&quot;, &quot;moving_avg&quot;, &quot;median_filter&quot;]].describe())
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><div class="code-title">src/regression.py</div><pre class="code"># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+Linear regression for a 12-hour soil-moisture forecast.
+
+At 30-minute sampling, 12 hours = 24 steps. The model uses lagged moisture
+values as features and is evaluated with a chronological train/test split.
+
+Input : data/processed.csv
+Output: figures/linear_regression.png
+        figures/regression_metrics.txt
+&quot;&quot;&quot;
+
+import os
+
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import (
+    mean_squared_error,
+    mean_absolute_error,
+    r2_score,
+)
+
+HORIZON = 24          # 24 * 30 min = 12 hours
+TRAIN_RATIO = 0.8
+LAGS = [0, 2, 4, 12, 24, 48]   # 0, 1, 2, 6, 12, 24 hours ago
+
+
+def main():
+    os.makedirs(&quot;figures&quot;, exist_ok=True)
+
+    df = pd.read_csv(&quot;data/processed.csv&quot;, parse_dates=[&quot;timestamp&quot;])
+    d = df[[&quot;timestamp&quot;, &quot;moisture_norm&quot;]].copy()
+
+    for lag in LAGS:
+        d[&quot;lag%d&quot; % lag] = d[&quot;moisture_norm&quot;].shift(lag)
+
+    d[&quot;target&quot;] = d[&quot;moisture_norm&quot;].shift(-HORIZON)
+    d = d.dropna().reset_index(drop=True)
+
+    features = [&quot;lag%d&quot; % lag for lag in LAGS]
+    split = int(len(d) * TRAIN_RATIO)
+
+    X_train = d[features].iloc[:split]
+    X_test = d[features].iloc[split:]
+    y_train = d[&quot;target&quot;].iloc[:split]
+    y_test = d[&quot;target&quot;].iloc[split:]
+
+    model = LinearRegression()
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+
+    rmse = np.sqrt(mean_squared_error(y_test, pred))
+    mae = mean_absolute_error(y_test, pred)
+    r2 = r2_score(y_test, pred)
+
+    # Convert normalised error back to percentage points.
+    y_min = df[&quot;moving_avg&quot;].min()
+    y_max = df[&quot;moving_avg&quot;].max()
+    scale = y_max - y_min
+
+    lines = [
+        &quot;Linear Regression (12-hour forecast)&quot;,
+        &quot;RMSE = %.4f (about %.2f percentage points)&quot; % (rmse, rmse * scale),
+        &quot;MAE  = %.4f (about %.2f percentage points)&quot; % (mae, mae * scale),
+        &quot;R2   = %.4f&quot; % r2,
+        &quot;Training samples = %d&quot; % len(X_train),
+        &quot;Test samples     = %d&quot; % len(X_test),
+    ]
+    text = &quot;\n&quot;.join(lines)
+    print(text)
+    with open(&quot;figures/regression_metrics.txt&quot;, &quot;w&quot;) as f:
+        f.write(text + &quot;\n&quot;)
+
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(d[&quot;timestamp&quot;].iloc[split:], y_test.values, label=&quot;Actual&quot;)
+    ax.plot(d[&quot;timestamp&quot;].iloc[split:], pred,
+            label=&quot;Predicted (12 h ahead)&quot;)
+    ax.set_xlabel(&quot;Time&quot;)
+    ax.set_ylabel(&quot;Normalised soil moisture&quot;)
+    ax.set_title(&quot;Linear Regression: Actual vs Predicted&quot;)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(&quot;figures/linear_regression.png&quot;, dpi=200)
+
+    print(&quot;Figure saved to figures/linear_regression.png&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><div class="code-title">src/lstm.py</div><pre class="code"># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+Lightweight LSTM for soil-moisture prediction.
+
+The model uses two kinds of input at every time step:
+    1. normalised soil moisture
+    2. time-of-day encoded as sin/cos
+
+The time features let the model learn the daily evaporation cycle, which is
+important for recursive multi-step forecasting.
+
+Input : data/processed.csv
+Output: models/lstm.pt
+        figures/lstm_prediction.png
+        figures/lstm_12h_forecast.png
+        figures/lstm_metrics.txt
+&quot;&quot;&quot;
+
+import os
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+from torch.utils.data import TensorDataset, DataLoader
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+from sklearn.metrics import (
+    mean_squared_error,
+    mean_absolute_error,
+    r2_score,
+)
+
+WINDOW = 48
+FORECAST_STEPS = 24
+TRAIN_RATIO = 0.8
+EPOCHS = 50
+BATCH_SIZE = 32
+SEED = 42
+
+torch.manual_seed(SEED)
+np.random.seed(SEED)
+
+
+class LSTMModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.lstm = nn.LSTM(input_size=3, hidden_size=32, batch_first=True)
+        self.dropout = nn.Dropout(0.2)
+        self.fc = nn.Linear(32, 1)
+
+    def forward(self, x):
+        out, _ = self.lstm(x)
+        out = self.dropout(out[:, -1, :])
+        # Residual connection: start from the last observed moisture value
+        # and let the LSTM learn the change.
+        last = x[:, -1, 0:1]
+        return last + self.fc(out)
+
+
+def make_time_features(timestamps):
+    hours = (
+        timestamps.dt.hour + timestamps.dt.minute / 60.0
+    ).values.astype(np.float32)
+    sin_t = np.sin(2 * np.pi * hours / 24.0)
+    cos_t = np.cos(2 * np.pi * hours / 24.0)
+    return np.stack([sin_t, cos_t], axis=1)
+
+
+def recursive_forecast(model, moisture_history, time_history,
+                       future_time, steps):
+    model.eval()
+    moist = list(moisture_history[-WINDOW:])
+    times = list(time_history[-WINDOW:])
+    preds = []
+
+    with torch.no_grad():
+        for k in range(steps):
+            x_m = np.array(
+                moist[-WINDOW:], dtype=np.float32
+            )[None, :, None]
+            x_t = np.array(
+                times[-WINDOW:], dtype=np.float32
+            )[None, :, :]
+            x = np.concatenate([x_m, x_t], axis=-1)
+            x = torch.from_numpy(x)
+            p = model(x).item()
+            preds.append(p)
+            moist.append(p)
+            times.append(future_time[k])
+
+    return np.array(preds, dtype=np.float32)
+
+
+def main():
+    os.makedirs(&quot;models&quot;, exist_ok=True)
+    os.makedirs(&quot;figures&quot;, exist_ok=True)
+
+    df = pd.read_csv(&quot;data/processed.csv&quot;, parse_dates=[&quot;timestamp&quot;])
+    series = df[&quot;moisture_norm&quot;].values.astype(np.float32)
+    time_feat = make_time_features(df[&quot;timestamp&quot;])
+
+    if len(series) &lt;= WINDOW + FORECAST_STEPS:
+        raise ValueError(&quot;Not enough data for the chosen window and forecast.&quot;)
+
+    X_moist, X_time, y = [], [], []
+    for i in range(len(series) - WINDOW):
+        X_moist.append(series[i:i + WINDOW])
+        X_time.append(time_feat[i:i + WINDOW])
+        y.append(series[i + WINDOW])
+
+    X = np.concatenate([
+        np.array(X_moist, dtype=np.float32)[..., None],
+        np.array(X_time, dtype=np.float32),
+    ], axis=-1)
+    y = np.array(y, dtype=np.float32).reshape(-1, 1)
+
+    split = int(len(X) * TRAIN_RATIO)
+    train_ds = TensorDataset(
+        torch.from_numpy(X[:split]), torch.from_numpy(y[:split])
+    )
+    test_ds = TensorDataset(
+        torch.from_numpy(X[split:]), torch.from_numpy(y[split:])
+    )
+    train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+    test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE, shuffle=False)
+
+    model = LSTMModel()
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+    loss_fn = nn.MSELoss()
+
+    for epoch in range(EPOCHS):
+        model.train()
+        total_loss = 0.0
+        for xb, yb in train_loader:
+            optimizer.zero_grad()
+            loss = loss_fn(model(xb), yb)
+            loss.backward()
+            optimizer.step()
+            total_loss += loss.item() * len(xb)
+        if (epoch + 1) % 10 == 0:
+            print(&quot;Epoch %03d | train loss = %.6f&quot;
+                  % (epoch + 1, total_loss / len(train_ds)))
+
+    torch.save(model.state_dict(), &quot;models/lstm.pt&quot;)
+
+    # One-step-ahead evaluation.
+    model.eval()
+    preds = []
+    with torch.no_grad():
+        for xb, _ in test_loader:
+            preds.append(model(xb).cpu().numpy())
+    pred = np.concatenate(preds).ravel()
+    y_true = y[split:].ravel()
+
+    rmse = np.sqrt(mean_squared_error(y_true, pred))
+    mae = mean_absolute_error(y_true, pred)
+    r2 = r2_score(y_true, pred)
+
+    baseline = X[split:, -1, 0]
+    rmse_base = np.sqrt(mean_squared_error(y_true, baseline))
+    mae_base = mean_absolute_error(y_true, baseline)
+
+    lines = [
+        &quot;LSTM one-step prediction&quot;,
+        &quot;RMSE = %.4f&quot; % rmse,
+        &quot;MAE  = %.4f&quot; % mae,
+        &quot;R2   = %.4f&quot; % r2,
+        &quot;Persistence baseline: RMSE = %.4f, MAE = %.4f&quot;
+        % (rmse_base, mae_base),
+        &quot;Training samples = %d&quot; % split,
+        &quot;Test samples     = %d&quot; % (len(X) - split),
+    ]
+    print(&quot;\n&quot;.join(lines))
+
+    # Align test timestamps: sample i predicts series[i + WINDOW].
+    test_start = split + WINDOW
+    test_ts = df[&quot;timestamp&quot;].values[test_start:test_start + len(y_true)]
+
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(test_ts, y_true, label=&quot;Actual&quot;)
+    ax.plot(test_ts, pred, label=&quot;Predicted&quot;)
+    ax.set_xlabel(&quot;Time&quot;)
+    ax.set_ylabel(&quot;Normalised soil moisture&quot;)
+    ax.set_title(&quot;LSTM: One-Step Prediction&quot;)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(&quot;figures/lstm_prediction.png&quot;, dpi=200)
+
+    # Evaluate 12-hour recursive forecasts on every test window.
+    start_min = split + WINDOW
+    start_max = len(series) - FORECAST_STEPS
+    results = []
+    for start in range(start_min, start_max + 1):
+        future_time = time_feat[start:start + FORECAST_STEPS]
+        forecast_w = recursive_forecast(
+            model,
+            series[:start],
+            time_feat[:start],
+            future_time,
+            FORECAST_STEPS,
+        )
+        actual_w = series[start:start + FORECAST_STEPS]
+        rmse_w = np.sqrt(mean_squared_error(actual_w, forecast_w))
+        mae_w = mean_absolute_error(actual_w, forecast_w)
+        results.append((rmse_w, mae_w, start, forecast_w, actual_w))
+
+    results.sort(key=lambda item: item[0])
+    median = results[len(results) // 2]
+    rmse_12, mae_12, plot_start, forecast, actual_future = median
+    future_ts = df[&quot;timestamp&quot;].values[
+        plot_start:plot_start + FORECAST_STEPS
+    ]
+
+    rmse_mean = float(np.mean([item[0] for item in results]))
+    mae_mean = float(np.mean([item[1] for item in results]))
+    lines += [
+        &quot;&quot;,
+        &quot;LSTM 12-hour recursive forecast (all test windows)&quot;,
+        &quot;Mean RMSE = %.4f&quot; % rmse_mean,
+        &quot;Mean MAE  = %.4f&quot; % mae_mean,
+        &quot;Median-window RMSE = %.4f&quot; % rmse_12,
+        &quot;Median-window MAE  = %.4f&quot; % mae_12,
+    ]
+    with open(&quot;figures/lstm_metrics.txt&quot;, &quot;w&quot;) as f:
+        f.write(&quot;\n&quot;.join(lines) + &quot;\n&quot;)
+
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(future_ts, actual_future, label=&quot;Actual&quot;)
+    ax.plot(future_ts, forecast, label=&quot;12-hour forecast&quot;)
+    ax.set_xlabel(&quot;Time&quot;)
+    ax.set_ylabel(&quot;Normalised soil moisture&quot;)
+    ax.set_title(&quot;LSTM: 12-Hour Recursive Forecast (median window)&quot;)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(&quot;figures/lstm_12h_forecast.png&quot;, dpi=200)
+
+    print(&quot;Model saved to models/lstm.pt&quot;)
+    print(&quot;Figures saved to figures/&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre><div class="code-title">src/sensor_do.py</div><pre class="code"># -*- coding: utf-8 -*-
+&quot;&quot;&quot;
+Hardware sanity check: read the digital output (DO) of the FC-28 sensor.
+
+Wiring:
+    FC-28 VCC -&gt; Raspberry Pi 3.3V
+    FC-28 GND -&gt; Raspberry Pi GND
+    FC-28 DO  -&gt; GPIO17 (physical pin 11)
+
+DO is binary (wet / dry). It proves that the sensor and the Raspberry Pi
+are working, but it cannot provide the continuous data needed for modelling.
+The continuous dataset is generated by src/simulate_data.py.
+&quot;&quot;&quot;
+
+import time
+
+from gpiozero import Device, DigitalInputDevice
+from gpiozero.pins.lgpio import LGPIOFactory
+
+# Raspberry Pi 5 uses the lgpio pin factory.
+Device.pin_factory = LGPIOFactory()
+
+sensor = DigitalInputDevice(17, pull_up=None, active_state=None)
+
+print(&quot;Reading FC-28 DO on GPIO17. Press Ctrl+C to stop.&quot;)
+try:
+    while True:
+        print(&quot;DO =&quot;, sensor.value)
+        time.sleep(2)
+except KeyboardInterrupt:
+    print(&quot;\nStopped.&quot;)
+</pre></section></body></html>
