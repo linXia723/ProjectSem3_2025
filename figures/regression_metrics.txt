@@ -1,6 +1,0 @@
-Linear Regression (12-hour forecast)
-RMSE = 0.0140 (about 0.68 percentage points)
-MAE  = 0.0110 (about 0.53 percentage points)
-R2   = 0.7586
-Training samples = 135
-Test samples     = 34
