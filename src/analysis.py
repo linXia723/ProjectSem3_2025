@@ -3,21 +3,19 @@
 
 Stages
 ------
-1. Load and clean the raw log (or generate a demo dataset with --demo).
+1. Load and clean the public plant-monitoring CSV.
 2. Denoise, normalise and describe the data.
 3. Linear regression, 12-hour forecast.
 4. LSTM, one-step and recursive 12-hour forecast.
 
 Examples
 --------
-    python analysis.py --demo            # simulate data and run everything
     python analysis.py                   # use data/raw/public_plant_log.csv
     python analysis.py --skip-lstm       # skip the LSTM stage
 """
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -30,7 +28,6 @@ import pandas as pd
 BASE = Path(__file__).resolve().parent
 RAW = BASE / "data" / "raw" / "soil_log.csv"
 PUBLIC = BASE / "data" / "raw" / "public_plant_log.csv"
-SIM = BASE / "data" / "raw" / "mock_log.csv"
 PROC = BASE / "data" / "processed"
 IMG = BASE / "docs" / "images"
 
@@ -52,36 +49,6 @@ for _folder in (RAW.parent, PROC, IMG):
 # --------------------------------------------------------------------------- #
 # 1. data
 # --------------------------------------------------------------------------- #
-def make_demo(hours: float = 168) -> Path:
-    """Write a realistic simulated dataset and return its path."""
-    end = pd.Timestamp.now().floor(f"{INTERVAL}min")
-    count = int(hours * 60 / INTERVAL) + 1
-    start = end - pd.Timedelta(minutes=INTERVAL * (count - 1))
-    rng = np.random.default_rng(SEED)
-    spikes = {max(1, count // 5), count // 2, int(count * 0.8)}
-
-    rows = []
-    for index in range(count):
-        elapsed = index * INTERVAL / 60.0
-        moisture = (18 + 47 * math.exp(-elapsed / 36)
-                    + 1.5 * math.sin(2 * math.pi * elapsed / 24)
-                    + rng.normal(0, 0.7))
-        temperature = (21 + 2.5 * math.sin(2 * math.pi * (elapsed - 9) / 24)
-                       + rng.normal(0, 0.25))
-        humidity = (50 - 8 * math.sin(2 * math.pi * (elapsed - 9) / 24)
-                    + rng.normal(0, 1.2))
-        if index in spikes:
-            moisture += 6.5
-        rows.append([start + pd.Timedelta(minutes=INTERVAL * index),
-                     round(moisture, 2), round(temperature, 2),
-                     round(humidity, 2)])
-
-    frame = pd.DataFrame(rows, columns=["timestamp"] + CHANNELS)
-    frame.to_csv(SIM, index=False)
-    print(f"Demo data written: {SIM} ({len(frame)} samples)")
-    return SIM
-
-
 def load_clean(path: Path) -> pd.DataFrame:
     frame = pd.read_csv(path)
     if "timestamp" not in frame.columns:
@@ -474,28 +441,52 @@ def run_lstm(scaled: pd.DataFrame, params: dict) -> None:
 
 
 # --------------------------------------------------------------------------- #
+def plot_model_comparison():
+    """Bar chart of RMSE for the three forecasting settings."""
+    reg_path = PROC / "metrics_regression.json"
+    if not reg_path.exists():
+        return
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    labels = ["Linear regression\n12 h"]
+    values = [reg["rmse"]]
+    colors = ["#08519c"]
+    lstm_path = PROC / "metrics_lstm.json"
+    if lstm_path.exists():
+        lstm = json.loads(lstm_path.read_text(encoding="utf-8"))
+        labels += ["LSTM one-step\n30 min", "LSTM recursive\n12 h"]
+        values += [lstm["one_step_rmse"], lstm["forecast_12h_rmse"]]
+        colors += ["#238b45", "#d94801"]
+
+    fig, ax = plt.subplots(figsize=(8.5, 4.2))
+    bars = ax.bar(labels, values, color=colors, width=0.55)
+    ax.set_ylabel("RMSE (index points)")
+    ax.set_title("RMSE comparison on the public test set")
+    ax.grid(axis="y", alpha=0.3)
+    ax.set_axisbelow(True)
+    for bar, value in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + 0.4,
+                f"{value:.2f}", ha="center", va="bottom", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(IMG / "07_model_comparison.png", dpi=200)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- #
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--demo", action="store_true",
-                        help="generate simulated data and analyse it")
     parser.add_argument("--input", default=None, help="raw CSV path")
     parser.add_argument("--skip-lstm", action="store_true",
                         help="do not run the LSTM stage")
     args = parser.parse_args(argv)
 
-    if args.demo:
-        path = make_demo()
-    elif args.input:
+    if args.input:
         path = Path(args.input)
     elif PUBLIC.exists():
         path = PUBLIC
     elif RAW.exists():
         path = RAW
-    elif SIM.exists():
-        print("[warn] using simulated data - state this in the report")
-        path = SIM
     else:
-        sys.exit("No data found. Run with --demo or collect real data first.")
+        sys.exit("No data found. Prepare data/raw/public_plant_log.csv first.")
 
     frame = denoise(load_clean(path))
     describe(frame)
@@ -513,6 +504,8 @@ def main(argv=None) -> None:
 
     if not args.skip_lstm:
         run_lstm(scaled, params)
+
+    plot_model_comparison()
 
     print(f"\nData:    {PROC}")
     print(f"Figures: {IMG}")
