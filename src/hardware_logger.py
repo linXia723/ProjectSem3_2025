@@ -5,9 +5,9 @@
     python3 hardware_logger.py --once    # one row, then exit
     python3 hardware_logger.py           # one row every 30 min, Ctrl+C to stop
 
-The file is separate from the simulated dataset:
-    data/raw/hardware_log.csv   (real)
-    data/raw/mock_log.csv       (simulated, used for the reported models)
+The file is separate from the public dataset used in the report:
+    data/raw/hardware_log.csv        (real short validation)
+    data/raw/public_plant_log.csv    (public modelling dataset)
 
 Wiring:
     FC-28 VCC  -> 3.3 V
