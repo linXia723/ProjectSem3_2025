@@ -1,112 +1,191 @@
 # ProjectSem3_2025
 
-Raspberry Pi 5 and Soil Moisture Sensor: Humidity Trend Modelling and Prediction
+Raspberry Pi soil-moisture monitoring and humidity-trend prediction.
+Project Semester 3 coursework (NUIST / SETU).
 
-Project Semester 3 final project. The repository contains the full data
-pipeline, the machine-learning models, the Agile project artifacts and the
-final report.
+## Overview
+
+The project designs a Raspberry Pi 5 device with an FC-28 soil-moisture probe
+and an ADS1115 analog-to-digital converter. The device logs soil moisture,
+temperature and relative humidity, which are denoised, normalised and used to
+fit two forecasting models:
+
+* a linear regression model that predicts the moisture index 12 hours ahead;
+* a lightweight LSTM that learns the short-term temporal pattern.
+
+The software is managed with a single two-week Scrum sprint. The sprint
+backlog, story points and burndown chart live in `src/docs/sprint_plan.xlsx`.
+
+For the reported modelling experiment, a public plant-monitoring dataset is
+used: 14 days of Aloe vera measurements collected by an ESP32-based system
+(Fister Jr., 2023). The original five-second records were averaged into
+30-minute samples. This dataset is used because dormitory power cuts prevented
+a continuous 48-hour logging run on the project's own Raspberry Pi.
+
+The repository also contains:
+
+* `src/hardware_logger.py` — an ADS1115 driver for short real-hardware
+  validation, writing `src/data/raw/hardware_log.csv`;
+* `src/tools/prepare_public_data.py` — downloads and prepares the public dataset;
+* `src/sample.py` — a development simulator; its one-row `mock_log.csv` is not
+  used for the reported experiment.
+
+## Public dataset
+
+| Item | Value |
+|---|---|
+| Source | [firefly-cpp/smart-agriculture-datasets](https://github.com/firefly-cpp/smart-agriculture-datasets/tree/main/plant-monitoring-esp32) |
+| File | `plant-monitoring-esp32/measures.csv` |
+| Licence | CC BY-SA 4.0 |
+| Citation | Fister Jr., I. (2023). *firefly-cpp/smart-agriculture-datasets: 1.0*. Zenodo. https://doi.org/10.5281/zenodo.10436752 |
+| Period | 15 September 2022 to 28 September 2022 |
+| Original sampling | approximately 5 seconds, 233,980 records |
+| Resampled | 30-minute means, 672 samples |
+| Variables | temperature, relative humidity, soil moisture, light |
+
+The soil-moisture channel in the source file is an uncalibrated ADC reading.
+`src/tools/prepare_public_data.py` rescales it linearly to a 0-100 relative index
+using the minimum and maximum of the 30-minute series. The prepared data are
+stored in `src/data/raw/public_plant_log.csv`; details are in
+`src/data/raw/public_plant_log_metadata.json`.
+
+## Hardware target
+
+| Component | Purpose |
+|---|---|
+| Raspberry Pi 5 | data logger and controller |
+| FC-28 soil moisture sensor | measures relative soil moisture |
+| ADS1115 ADC | converts the FC-28 analog output for the Pi |
+| Jumper wires, breadboard | wiring |
+| Potted plant | experiment subject |
+
+The Raspberry Pi has no analog input. The FC-28 `AO` pin must go through an
+ADC. The `DO` pin only gives a wet/dry bit and is not sufficient for trend
+modelling.
 
 ## Repository structure
 
 ```
-ProjectSem3_2025/
-├── main.py                       # one-command entry point
-├── src/
-│   ├── simulate_data.py          # reproducible data-generation script
-│   ├── preprocess.py             # interpolation, denoising, normalisation
-│   ├── analysis.py               # descriptive statistics and plots
-│   ├── regression.py             # 12-hour linear regression forecast
-│   ├── lstm.py                   # lightweight LSTM model
-│   ├── sensor_do.py              # FC-28 digital-output hardware check
-│   └── logger_demo.py            # standalone simulated logger demo
-├── data/
-│   ├── moisture.csv              # raw dataset
-│   └── processed.csv             # cleaned and normalised dataset
-├── figures/                      # figures used in the report
-├── models/                       # trained LSTM model
-├── docs/
-│   ├── Agile_Project_Management.xlsx
-│   ├── ProjectSemester3_Report.pdf
-│   ├── ProjectSemester3_Report.docx
-│   └── video_script.md
-├── requirements.txt
-├── requirements-pi.txt
-└── README.md
+.
+├── README.md
+├── .gitignore
+└── src/
+    ├── analysis.py                    cleaning, EDA, regression, NumPy LSTM
+    ├── hardware_logger.py             ADS1115 logger for the FC-28 probe
+    ├── sample.py                      development simulator (not used in report)
+    ├── requirements.txt
+    ├── requirements-hardware.txt
+    ├── data/
+    │   ├── raw/public_plant_log.csv           672 samples, 30-minute interval
+    │   ├── raw/public_plant_log_metadata.json
+    │   ├── raw/hardware_log.csv               short real-hardware validation
+    │   ├── raw/mock_log.csv                   development simulation example
+    │   └── processed/                         cleaned/scaled data, metrics
+    ├── docs/
+    │   ├── sprint_plan.xlsx                   backlog, sprint plan, burndown
+    │   └── images/                            figures used in the report
+    └── tools/
+        ├── prepare_public_data.py
+        ├── build_sprint_plan.py
+        ├── plot_burndown.py
+        └── make_diagrams.py
 ```
 
-## Quick start
+The report PDF and the presentation are submitted separately; they are not
+stored in this repository.
+
+## Setup
+
+From the repository root:
 
 ```bash
+cd src
 python3 -m venv .venv
 source .venv/bin/activate
-
 pip install -r requirements.txt
-pip install -r requirements-pi.txt   # only needed on the Raspberry Pi
 ```
 
-## Run the complete pipeline
+Windows (PowerShell):
+
+```powershell
+cd src
+py -3.12 -m pip install -r requirements.txt
+```
+
+## Usage
+
+### 1. Prepare the public dataset
 
 ```bash
-python main.py
+cd src
+python tools/prepare_public_data.py
 ```
 
-This single command performs five steps:
+This downloads the source CSV from GitHub and writes
+`data/raw/public_plant_log.csv` (672 rows). If the source file is already on
+disk, pass it with `--source path/to/measures.csv`.
 
-1. generate five days of soil-moisture data at 30-minute intervals;
-2. preprocess the data (interpolation, moving average, median filter,
-   min-max normalisation);
-3. compute descriptive statistics and time-series figures;
-4. train and evaluate the 12-hour linear regression model;
-5. train and evaluate the lightweight LSTM model.
-
-If PyTorch is not available, run the first four steps with:
+### 2. Run the analysis
 
 ```bash
-python main.py --skip-lstm
+cd src
+python analysis.py               # uses data/raw/public_plant_log.csv
+python analysis.py --skip-lstm   # skip the LSTM stage
 ```
 
-## Hardware check
+The script performs cleaning, denoising, min-max normalisation, descriptive
+statistics, seven figures, the linear regression forecast and the LSTM forecast.
+The LSTM is implemented in NumPy, so TensorFlow is not required.
 
-Wire the FC-28 module as follows:
+Outputs:
 
-| FC-28 | Raspberry Pi 5 |
-|-------|----------------|
-| VCC | 3.3V |
-| GND | GND |
-| DO | GPIO17 (physical pin 11) |
+| Path | Content |
+|---|---|
+| `data/processed/soil_clean.csv` | cleaned series |
+| `data/processed/soil_scaled.csv` | normalised channels |
+| `data/processed/descriptive_stats.csv` | mean, std, min, median, max |
+| `data/processed/metrics_*.json` | model errors |
+| `docs/images/0*.png` | figures for the report |
 
-Then run:
+### 3. Short hardware validation (optional)
+
+If the ADS1115 converter is connected:
 
 ```bash
-python src/sensor_do.py
+cd src
+pip install -r requirements-hardware.txt
+python3 hardware_logger.py --check           # verify wiring
+python3 hardware_logger.py --once            # one row
+python3 hardware_logger.py --interval 60     # short validation run
 ```
 
-Put the probe in air and then in water to see the digital output change.
-The digital output is a binary wet/dry signal. The continuous dataset used
-for modelling is produced by `src/simulate_data.py`.
+Real diagnostics go to `data/raw/hardware_log.csv` and remain separate from
+the public modelling dataset.
 
-## Outputs
+### 4. Sprint plan and burndown figure
 
-- `data/moisture.csv` - raw dataset
-- `data/processed.csv` - cleaned and normalised dataset
-- `figures/time_series.png` - raw vs denoised signal
-- `figures/daily_pattern.png` - average daily moisture pattern
-- `figures/linear_regression.png` - actual vs predicted (12 h ahead)
-- `figures/lstm_prediction.png` - LSTM one-step prediction
-- `figures/lstm_12h_forecast.png` - LSTM recursive 12-hour forecast
-- `figures/regression_metrics.txt`, `figures/lstm_metrics.txt` - metrics
-- `models/lstm.pt` - trained LSTM weights
+```bash
+cd src
+python tools/build_sprint_plan.py
+python tools/plot_burndown.py
+```
 
-## Agile and report artifacts
+## Results
 
-- `docs/Agile_Project_Management.xlsx` - product backlog, sprint backlog,
-  burndown table/chart and daily Scrum log
-- `docs/ProjectSemester3_Report.pdf` - final report
-- `docs/ProjectSemester3_Report.docx` - editable version
-- `docs/video_script.md` - script for the demonstration video
+On the 672-sample public dataset:
 
-## Note on PyTorch
+| Model | Horizon | RMSE | MAE | R2 |
+|---|---|---|---|---|
+| Linear regression | 12 h | 11.018 index points | 8.658 index points | 0.111 |
+| LSTM (one-step) | 30 min | 3.550 index points | 1.813 index points | - |
+| LSTM (recursive) | 12 h | 25.850 index points | - | - |
 
-If `pip install torch` is too slow or unavailable on the Raspberry Pi, train
-the LSTM on a laptop and copy `models/lstm.pt` to the Pi. The training script
-is small and runs on CPU.
+The linear model gives the lower 12-hour error; the LSTM is much stronger for
+one-step prediction but accumulates error in the recursive 12-hour forecast.
+Figures are regenerated by `analysis.py`, so every number in the report can be
+traced back to a command.
+
+## Author
+
+Lin Xia — NUIST ID 202583890024, SETU ID 20119467
+Email: 18014911082@163.com
