@@ -1,1 +1,12 @@
-
+{
+  "model": "lstm",
+  "implementation": "numpy",
+  "hidden_units": 32,
+  "window_hours": 24.0,
+  "horizon_hours": 12.0,
+  "n_train": 499,
+  "n_test": 125,
+  "one_step_rmse": 3.55,
+  "one_step_mae": 1.813,
+  "forecast_12h_rmse": 25.85
+}

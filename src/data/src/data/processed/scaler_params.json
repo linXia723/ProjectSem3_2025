@@ -1,0 +1,14 @@
+{
+  "soil_moisture": {
+    "min": 14.9,
+    "max": 97.28
+  },
+  "temperature": {
+    "min": 5.91,
+    "max": 37.17
+  },
+  "humidity": {
+    "min": 16.05,
+    "max": 86.21
+  }
+}
